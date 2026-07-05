@@ -285,9 +285,10 @@ model.train(
 
 ```
 yolo-master-study/
-├── README.md          # 本文件
-├── demo.py            # YOLOv8n 推理 Demo
-├── .gitignore         # 忽略权重/图片/虚拟环境
-├── venv/              # Python 虚拟环境（gitignore）
-└── yolov8n.pt         # 预训练权重（gitignore，需手动下载）
+├── README.md           # 本文件
+├── demo.py             # YOLOv8n 最简推理 Demo（6 行代码）
+├── inference_demo.py   # ★ 完整推理演示脚本（逐行中文注释）
+├── .gitignore          # 忽略权重/图片/虚拟环境
+├── venv/               # Python 虚拟环境（gitignore）
+└── yolov8n.pt          # 预训练权重（gitignore，需手动下载）
 ```
