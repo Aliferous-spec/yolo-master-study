@@ -61,6 +61,31 @@ python demo.py
 
 ---
 
+## 🎯 检测结果展示
+
+> YOLOv8n (nano) — 仅 6.2MB 权重，CPU 推理也可实时
+
+### 🔍 街景多目标检测
+
+![街景对比](screenshots/comparison_bus.jpg)
+
+> **INPUT → YOLOv8n DETECTION**：单帧检出 **6 个目标**（1 bus + 4 person + 1 stop sign），推理仅需 **65.5ms**
+
+### ⚽ 人物姿态检测
+
+![人物检测](screenshots/detection_zidane.jpg)
+
+> 运动场景下的多人检测与领带识别，小目标无遗漏
+
+---
+
+| 场景 | 目标数 | 检出类别 | 推理耗时 |
+|---|---|---|---|
+| 🚌 街景 | 6 | bus, person×4, stop sign | 65.5ms |
+| ⚽ 运动场 | 3 | person×2, tie | 57.7ms |
+
+---
+
 ## 踩坑记录 & 解决方案
 
 以下是在 **Windows 11 + Python 3.9.7** 环境下实际遇到的问题及解决过程。
@@ -285,10 +310,14 @@ model.train(
 
 ```
 yolo-master-study/
-├── README.md           # 本文件
-├── demo.py             # YOLOv8n 最简推理 Demo（6 行代码）
-├── inference_demo.py   # ★ 完整推理演示脚本（逐行中文注释）
-├── .gitignore          # 忽略权重/图片/虚拟环境
-├── venv/               # Python 虚拟环境（gitignore）
-└── yolov8n.pt          # 预训练权重（gitignore，需手动下载）
+├── README.md              # 本文件
+├── demo.py                # YOLOv8n 最简推理 Demo
+├── inference_demo.py      # ★ 完整推理演示脚本（逐行中文注释）
+├── .gitignore             # 忽略权重/图片/虚拟环境
+├── screenshots/           # 🔥 检测结果截图
+│   ├── comparison_bus.jpg   # 输入/输出对比
+│   ├── detection_bus.jpg    # 街景检测结果
+│   └── detection_zidane.jpg # 人物检测结果
+├── venv/                  # Python 虚拟环境（gitignore）
+└── yolov8n.pt             # 预训练权重（gitignore，需手动下载）
 ```

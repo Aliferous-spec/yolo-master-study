@@ -3,6 +3,8 @@ __pycache__/
 *.pt
 *.jpg
 *.png
+!screenshots/*.jpg
+!screenshots/*.png
 venv/
 .venv/
 .DS_Store
