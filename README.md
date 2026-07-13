@@ -61,37 +61,18 @@ python demo.py
 
 ---
 
-## 🌐 Streamlit Web 演示
+## 🎯 Streamlit 演示
 
-基于 Streamlit + YOLO11 搭建的交互式目标检测 Web 应用，支持上传任意图片实时检测。
+基于 YOLO-Master 实现的网页端目标检测演示，支持上传图片实时检测。
 
-### 安装依赖
+![演示截图](screenshots/streamlit_demo.png)
+
+### 运行方式
 
 ```bash
 pip install streamlit ultralytics opencv-python pillow
-```
-
-### 启动
-
-```bash
 streamlit run app.py
 ```
-
-浏览器打开 `http://localhost:8501`，上传图片即可看到检测结果。
-
-### 功能亮点
-
-- 🖼️ 上传 JPG/PNG 任意图片
-- 🎯 支持 YOLO11 多模型切换（n/s/m）
-- ⚙️ 滑动调节置信度阈值
-- 📊 实时统计检测类别与数量
-- 📋 详细的逐目标置信度列表
-
-### 效果截图
-
-![Streamlit 检测演示](screenshots/comparison_streamlit.jpg)
-
-> 使用 YOLO11n 模型，置信度 0.25，检出 5 个目标（1 bus + 4 person），推理耗时 78.8ms
 
 ---
 
