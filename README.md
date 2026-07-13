@@ -122,6 +122,8 @@ streamlit run app.py
 
 ## 踩坑记录 & 解决方案
 
+> 📝 完整的报错排查记录见 **[🔧 troubleshooting.md](troubleshooting.md)**（11 个真实问题 + 解决方案）
+
 以下是在 **Windows 11 + Python 3.9.7** 环境下实际遇到的问题及解决过程。
 
 ### 问题 1：`pip install ultralytics` 后 CUDA 不可用
@@ -355,6 +357,7 @@ yolo-master-study/
 │   ├── detection_zidane.jpg # 人物检测结果
 │   ├── comparison_streamlit.jpg  # Streamlit 演示效果
 │   └── detection_result_streamlit.jpg  # Streamlit 检测结果
+├── troubleshooting.md     # 🔧 踩坑实录（11个报错+解决方案）
 ├── venv/                  # Python 虚拟环境（gitignore）
 └── yolov8n.pt             # 预训练权重（gitignore，需手动下载）
 ```
