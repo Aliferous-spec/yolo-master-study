@@ -138,10 +138,11 @@ pip install ipykernel jupyter notebook
 ### Step 6：验证 GPU 可用
 
 ```python
+import sys
 import torch
 import ultralytics
 
-print(f"Python:    {ultralytics.__version__}")        # need Python import or sys
+print(f"Python:    {sys.version}")                      # Python 版本号
 print(f"PyTorch:   {torch.__version__}")
 print(f"CUDA available: {torch.cuda.is_available()}")
 print(f"CUDA version:   {torch.version.cuda}")
@@ -158,6 +159,7 @@ print(f"Detection: {len(results[0].boxes)} objects found")
 预期输出：
 
 ```text
+Python:    3.10.11
 PyTorch:   2.3.1+cu121
 CUDA available: True
 CUDA version:   12.1

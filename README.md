@@ -67,6 +67,16 @@ python demo.py
 
 ![演示截图](screenshots/streamlit_demo.png)
 
+### 🌐 Web 界面效果
+
+![Streamlit 对比](screenshots/comparison_streamlit.jpg)
+
+> **Streamlit 网页端**：上传图片 → 实时检测 → 结果可视化，全程在浏览器中完成
+
+![Streamlit 检测结果](screenshots/detection_result_streamlit.jpg)
+
+> 侧边栏支持切换模型（YOLO11n/s/m）和调整置信度阈值
+
 ### 运行方式
 
 ```bash
@@ -85,6 +95,10 @@ streamlit run app.py
 ![街景对比](screenshots/comparison_bus.jpg)
 
 > **INPUT → YOLOv8n DETECTION**：单帧检出 **6 个目标**（1 bus + 4 person + 1 stop sign），推理仅需 **65.5ms**
+
+![街景检测结果](screenshots/detection_bus.jpg)
+
+> 检测框标注特写：bus、person、stop sign 均精确框选
 
 ### ⚽ 人物姿态检测
 
@@ -305,11 +319,25 @@ model.train(
 
 ```
 第一阶段：跑通 Demo + 环境踩坑          ✅ 已完成
-第二阶段：论文精读（YOLOv8 技术报告）    🔄 进行中
-第三阶段：源码走读（模型结构 / 损失函数）
-第四阶段：自定义数据集训练 & 调参
-第五阶段：模型导出 ONNX → TensorRT 部署
+第二阶段：论文精读（YOLOv8 技术报告）    ✅ 已完成
+第三阶段：源码走读（模型结构 / 损失函数）  ✅ 已完成
+第四阶段：课题调研 + 潜在贡献点分析      ✅ 已完成 → 见 issue_analysis.md
+第五阶段：自定义数据集训练 & 调参        🔄 进行中
+第六阶段：模型导出 ONNX → TensorRT 部署   📅 待开始
 ```
+
+---
+## 🔬 课题调研：3 个潜在贡献方向
+
+> 📝 完整分析见 **[issue_analysis.md](issue_analysis.md)**
+
+| 优先级 | 方向 | 难度 | 关键词 |
+|---|---|---|---|
+| 🥇 | LoRA 高效微调（VisDrone + brain-tumor） | 低 | 参数高效、垂类适配 |
+| 🥈 | P2/Stride-4 检测头小目标优化 | 中 | **EsMoE-N-P2: +2.2 mAP50-95**、分辨率地板 |
+| 🥉 | 边缘端推理加速（ONNX + NCNN/MNN） | 中高 | INT8 量化、跨平台编译 |
+
+**关键发现**：P2 检测头 + MoE 架构可叠加收益 — EsMoE-N-P2 仅 2.8M 参数、12.2 GFLOPs 即超越 v0.1-N-P2（7.7M / 14.7 GFLOPs），FLOPs 比 YOLO11-S（21.7 GFLOPs）少约 44%。
 
 ---
 
@@ -317,9 +345,14 @@ model.train(
 
 - [Ultralytics 官方文档](https://docs.ultralytics.com/)
 - [YOLOv8 GitHub](https://github.com/ultralytics/ultralytics)
+- [YOLO-Master GitHub](https://github.com/Tencent/YOLO-Master) — 腾讯犀牛鸟开源项目
 - [YOLOv8 论文](https://arxiv.org/abs/2303.00574)
+- [YOLO-Master 论文 (CVPR 2026)](https://arxiv.org/abs/2503.20466)
 - [PyTorch 官方安装指南](https://pytorch.org/get-started/locally/)
 - [CUDA 下载](https://developer.nvidia.com/cuda-11-8-0-download-archive)
+- 📦 本仓库环境搭建指南：[environment.md](environment.md)
+- 🔧 本仓库踩坑实录：[troubleshooting.md](troubleshooting.md)
+- 🔬 本仓库课题调研：[issue_analysis.md](issue_analysis.md)
 
 ---
 
@@ -327,18 +360,23 @@ model.train(
 
 ```
 yolo-master-study/
-├── README.md              # 本文件
-├── app.py                 # 🌐 Streamlit Web 演示
-├── demo.py                # YOLOv8n 最简推理 Demo
-├── inference_demo.py      # ★ 完整推理演示脚本（逐行中文注释）
-├── .gitignore             # 忽略权重/图片/虚拟环境
-├── screenshots/           # 🔥 检测结果截图
-│   ├── comparison_bus.jpg   # 输入/输出对比
-│   ├── detection_bus.jpg    # 街景检测结果
-│   ├── detection_zidane.jpg # 人物检测结果
-│   ├── comparison_streamlit.jpg  # Streamlit 演示效果
+├── README.md                # 本文件
+├── app.py                   # 🌐 Streamlit Web 演示
+├── demo.py                  # YOLOv8n 最简推理 Demo
+├── inference_demo.py        # ★ 完整推理演示脚本（逐行中文注释）
+├── environment.md           # 📦 环境搭建指南（Python 3.10 + CUDA 12.1）
+├── troubleshooting.md       # 🔧 踩坑实录（11个报错+解决方案）
+├── issue_analysis.md        # 🔬 课题调研（3个潜在贡献方向）
+├── .gitignore               # 忽略权重/图片/虚拟环境
+├── screenshots/             # 🔥 检测结果截图
+│   ├── bus.jpg                # 原始测试图片
+│   ├── comparison_bus.jpg     # 输入/输出对比
+│   ├── detection_bus.jpg      # 街景检测结果
+│   ├── detection_zidane.jpg   # 人物检测结果
+│   ├── streamlit_demo.png     # Streamlit 界面截图
+│   ├── comparison_streamlit.jpg    # Streamlit 输入/输出对比
 │   └── detection_result_streamlit.jpg  # Streamlit 检测结果
-├── troubleshooting.md     # 🔧 踩坑实录（11个报错+解决方案）
-├── venv/                  # Python 虚拟环境（gitignore）
-└── yolov8n.pt             # 预训练权重（gitignore，需手动下载）
+├── venv/                    # Python 虚拟环境（gitignore）
+├── venv310/                 # Python 3.10 虚拟环境（gitignore）
+└── yolov8n.pt               # 预训练权重（gitignore，需手动下载）
 ```
