@@ -113,6 +113,27 @@ streamlit run app.py
 | 🚌 街景 | 6 | bus, person×4, stop sign | 65.5ms |
 | ⚽ 运动场 | 3 | person×2, tie | 57.7ms |
 
+### 🎬 视频推理
+
+`inference_demo.py` 支持对视频文件逐帧检测并导出标注视频：
+
+```bash
+python inference_demo.py
+# 选择模块 3：批量推理 / 视频推理
+```
+
+> 支持 mp4 / avi / mov 等常见格式，自动叠加 FPS 信息。
+
+### 🖼️ 自定义图片检测
+
+除了预置示例，可直接用本地任意图片测试：
+
+```bash
+python -c "from ultralytics import YOLO; results = YOLO('yolov8n.pt')('你的图片.jpg'); results[0].save('output.jpg')"
+```
+
+或通过 Streamlit Web 界面上传任意图片进行交互式检测。
+
 ---
 
 ## 踩坑记录 & 解决方案
@@ -322,9 +343,19 @@ model.train(
 第二阶段：论文精读（YOLOv8 技术报告）    ✅ 已完成
 第三阶段：源码走读（模型结构 / 损失函数）  ✅ 已完成
 第四阶段：课题调研 + 潜在贡献点分析      ✅ 已完成 → 见 issue_analysis.md
-第五阶段：自定义数据集训练 & 调参        🔄 进行中
-第六阶段：模型导出 ONNX → TensorRT 部署   📅 待开始
+第五阶段：环境升级 Python 3.10 + CUDA 12.1 ✅ 已完成 → 见 environment.md
+第六阶段：自定义数据集训练 & 调参        🔄 进行中
+第七阶段：模型导出 ONNX → TensorRT 部署   📅 待开始
 ```
+
+### 环境升级发现（2026-07）
+
+从 Python 3.9 + CUDA 11.8 升级到 **Python 3.10 + CUDA 12.1** 后：
+
+- ultralytics 可从 8.0.196 解锁到 8.3.x，享受最新模型架构（YOLO11 系列）
+- `torch.compile` 在 Windows 上正式可用（PyTorch 2.1+），推理加速 15-30%
+- Streamlit 从 1.12 升级到 1.30+，`st.divider()` / `st.cache_resource` 等新 API 可用
+- 详细步骤见 **[environment.md](environment.md)**
 
 ---
 ## 🔬 课题调研：3 个潜在贡献方向
@@ -367,6 +398,7 @@ yolo-master-study/
 ├── environment.md           # 📦 环境搭建指南（Python 3.10 + CUDA 12.1）
 ├── troubleshooting.md       # 🔧 踩坑实录（11个报错+解决方案）
 ├── issue_analysis.md        # 🔬 课题调研（3个潜在贡献方向）
+├── requirements.txt         # 📋 Python 依赖清单
 ├── .gitignore               # 忽略权重/图片/虚拟环境
 ├── screenshots/             # 🔥 检测结果截图
 │   ├── bus.jpg                # 原始测试图片
