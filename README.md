@@ -94,7 +94,23 @@ python batch_inference.py --input-dir ./your-images --output-dir ./results
 
 你也可以用任意图片测试——模型支持 jpg / png / bmp / webp / tiff 等常见格式。换个场景（宠物、街拍、室内陈设）看看 YOLO 能认出什么！
 
-> 💡 **提示**：首次运行 `demo.py` 前，确保已安装依赖并下载了模型权重（`yolov8n.pt`），详见 [环境文档](environment.md)。
+`screenshots/` 目录下提供了多张测试样本：
+
+| 文件 | 类型 | 说明 |
+|---|---|---|
+| `bus.jpg` / `detection_bus.jpg` | 检测结果 | 经典街景：公交车 + 行人 |
+| `detection_zidane.jpg` | 检测结果 | 运动场景：人物 + 领带 |
+| `sample_street.jpg` | 输入样本 | 城市场景，适合测试小目标检测 |
+| `sample_office.jpg` | 输入样本 | 室内办公场景 |
+| `sample_city.jpg` | 输入样本 | 城市全景，多类别目标密集 |
+
+```bash
+# 对任意测试图片运行推理
+python demo.py                          # 默认处理 bus.jpg
+python batch_inference.py -i ./screenshots -p 'sample_*.jpg' --conf 0.3
+```
+
+> 💡 **提示**：首次运行前，确保已安装依赖并下载了模型权重（`yolov8n.pt`），详见 [环境文档](environment.md)。
 
 ---
 
@@ -349,10 +365,14 @@ yolo-master-study/
 ├── inference_demo.py      # ★ 完整推理演示脚本（逐行中文注释）
 ├── batch_inference.py     # ★ 批量图片推理脚本（命令行工具）
 ├── .gitignore             # 忽略权重/图片/虚拟环境
-├── screenshots/           # 🔥 检测结果截图
-│   ├── comparison_bus.jpg   # 输入/输出对比
-│   ├── detection_bus.jpg    # 街景检测结果
-│   └── detection_zidane.jpg # 人物检测结果
+├── screenshots/           # 🔥 检测结果截图 & 测试样本
+│   ├── bus.jpg               # 原始输入
+│   ├── comparison_bus.jpg    # 输入/输出对比
+│   ├── detection_bus.jpg     # 街景检测结果
+│   ├── detection_zidane.jpg  # 人物检测结果
+│   ├── sample_street.jpg     # 城市街道样本
+│   ├── sample_office.jpg     # 室内办公样本
+│   └── sample_city.jpg       # 城市全景样本
 ├── venv/                  # Python 虚拟环境（gitignore）
 └── yolov8n.pt             # 预训练权重（gitignore，需手动下载）
 ```
