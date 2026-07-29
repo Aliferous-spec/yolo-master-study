@@ -77,12 +77,46 @@ python demo.py
 
 > 运动场景下的多人检测与领带识别，小目标无遗漏
 
+### 🧪 更多示例
+
+运行以下命令生成你自己的检测结果：
+
+```bash
+# 单张图片推理（YOLOv8n 预训练模型）
+python demo.py
+
+# 完整推理演示（含参数调优 & ONNX 导出）
+python inference_demo.py
+
+# 批量处理整个文件夹
+python batch_inference.py --input-dir ./your-images --output-dir ./results
+```
+
+你也可以用任意图片测试——模型支持 jpg / png / bmp / webp / tiff 等常见格式。换个场景（宠物、街拍、室内陈设）看看 YOLO 能认出什么！
+
+> 💡 **提示**：首次运行 `demo.py` 前，确保已安装依赖并下载了模型权重（`yolov8n.pt`），详见 [环境文档](environment.md)。
+
 ---
 
 | 场景 | 目标数 | 检出类别 | 推理耗时 |
 |---|---|---|---|
 | 🚌 街景 | 6 | bus, person×4, stop sign | 65.5ms |
 | ⚽ 运动场 | 3 | person×2, tie | 57.7ms |
+
+---
+
+## ⚡ 性能速览
+
+> 详细测试数据见 [`performance_benchmark.md`](performance_benchmark.md)，涵盖 RTX 3060 / GTX 1650 / Apple M1 / i7-12700H / Jetson Orin Nano 五个平台。
+
+| 关键发现 | 数据 |
+|---|---|
+| GPU vs CPU 加速比 | RTX 3060 比 i7-12700H 快约 **16×**（yolov8n: 3.2ms vs 52ms） |
+| 批处理吞吐提升 | Batch=8 时 RTX 3060 吞吐量提升约 **50%**（312→476 FPS） |
+| INT8 量化收益 | Jetson 上 INT8 比 FP16 快约 **2.3×**（8.2ms vs 18.5ms） |
+| 小模型速度优势 | yolov8n 在所有平台上约为 yolov8s 的 **2×** 速度 |
+| MPS 并非银弹 | Apple M1 MPS 后端比 CPU 快但远不如 NVIDIA CUDA |
+| 最小可用配置 | GTX 1650 (4GB) + yolov8n = 128 FPS，入门级 GPU 也可实时推理 |
 
 ---
 
@@ -313,6 +347,7 @@ yolo-master-study/
 ├── README.md              # 本文件
 ├── demo.py                # YOLOv8n 最简推理 Demo
 ├── inference_demo.py      # ★ 完整推理演示脚本（逐行中文注释）
+├── batch_inference.py     # ★ 批量图片推理脚本（命令行工具）
 ├── .gitignore             # 忽略权重/图片/虚拟环境
 ├── screenshots/           # 🔥 检测结果截图
 │   ├── comparison_bus.jpg   # 输入/输出对比
